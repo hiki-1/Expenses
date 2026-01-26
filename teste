@@ -1,0 +1,60 @@
+flowchart TD
+    A[Início: Lead chega à unidade] --> B{Tipo de matrícula?}
+    
+    B -->|Direta| C[Recepcionista inicia cadastro]
+    C --> D[Preenche dados pessoais completos]
+    D --> E{Menor de 18 anos?}
+    
+    E -->|Sim| F[Cadastra responsável financeiro]
+    E -->|Não| G[Continua cadastro]
+    F --> G
+    
+    G --> H[Seleciona plano desejado]
+    H --> I[Define dia de vencimento]
+    I --> J{Aplicar desconto?}
+    
+    J -->|Sim| K{Valor do desconto?}
+    K -->|Até 10%| L[Employee aplica]
+    K -->|10-20%| M[Requer aprovação Unit Manager]
+    K -->|Acima 20%| N[Requer aprovação Master]
+    
+    M --> O{Aprovado?}
+    N --> O
+    O -->|Não| H
+    O -->|Sim| P[Desconto aplicado]
+    
+    J -->|Não| P
+    L --> P
+    
+    P --> Q[Preenche anamnese obrigatória]
+    Q --> R[Anexa documentos CPF/RG/Comprovante]
+    R --> S{Maior de 65 anos?}
+    
+    S -->|Sim| T[Atestado médico obrigatório]
+    T --> U[Calcula valores]
+    S -->|Não| U
+    
+    U --> V[Taxa de matrícula + Mensalidade proporcional]
+    V --> W[Gera primeira cobrança]
+    W --> X{Forma de pagamento?}
+    
+    X -->|PIX/Cartão Online| Y[Processa pagamento online]
+    X -->|Dinheiro/Presencial| Z[Registra pagamento no caixa]
+    
+    Y --> AA{Pagamento aprovado?}
+    Z --> AA
+    
+    AA -->|Não| AB[Notifica erro]
+    AB --> X
+    
+    AA -->|Sim| AC[Confirma pagamento]
+    AC --> AD[Cria matrícula com status ATIVA]
+    AD --> AE[Cadastra biometria/emite cartão]
+    AE --> AF[Envia email de boas-vindas]
+    AF --> AG[Sistema agenda próxima cobrança]
+    AG --> AH[Fim: Aluno pode acessar]
+    
+    style A fill:#e1f5e1
+    style AH fill:#e1f5e1
+    style AA fill:#fff4e1
+    style O fill:#fff4e1
